@@ -1,0 +1,148 @@
+% !TeX program = xelatex
+%-------------------------
+% Резюме Валерия Софина
+% На основе шаблона Jake Gutierrez / Sourabh Bajaj
+% License: MIT
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[margin=0.5in]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setmainfont[
+  Path=fonts/,
+  Extension=.otf,
+  UprightFont=NewCM10-Regular,
+  ItalicFont=NewCM10-Italic,
+  BoldFont=NewCM10-Bold,
+  BoldItalicFont=NewCM10-BoldItalic
+]{NewCM10-Regular}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\newcommand{\resumeSection}[1]{
+  \vspace{-4pt}
+  {\large\scshape #1}\par
+  \vspace{1pt}\hrule\vspace{-5pt}
+}
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+\begin{center}
+  \textbf{\Huge Валерий Софин} \\ \vspace{1pt}
+  \small +7 922 326-30-75 $|$
+  \href{mailto:valerasofin04@gmail.com}{\underline{valerasofin04@gmail.com}} $|$
+  \href{https://github.com/sofinvalery}{\underline{github.com/sofinvalery}}
+\end{center}
+
+\resumeSection{Образование}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Балтийский государственный технический университет}{Санкт-Петербург, Россия}
+    {Бакалавр, программная инженерия}{Сент. 2022 -- Июнь 2026}
+\resumeSubHeadingListEnd
+
+\resumeSection{Опыт работы}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {MLX (ml-explore/mlx)}{Март 2026 -- настоящее время}
+    {Контрибьютор open-source проекта}{Удалённо}
+    \resumeItemListStart
+      \resumeItem{Реализовал множество пулл-реквестов, принятых в MLX: \href{https://github.com/ml-explore/mlx/pulls?q=is:pr+author:sofinvalery}{\nolinkurl{https://github.com/ml-explore/mlx/pulls?q=is:pr+author:sofinvalery}}.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Product Lab / \href{https://chat.kreos.ai}{chat.kreos.ai}}{Авг. 2025 -- настоящее время}
+    {Software Engineer}{Удалённо}
+    \resumeItemListStart
+      \resumeItem{В одиночку собрал и запустил \href{https://chat.kreos.ai}{\underline{chat.kreos.ai}}, AI-продукт с 600+ активными пользователями, отвечая за backend, frontend, базу, деплой и эксплуатацию.}
+      \resumeItem{Превратил методологию Product Focus в AI-сценарии: от разбора идеи и оценки рынка до исследования клиентов и выбора функций MVP; разбил исследование клиентов на пайплайн структурированных LLM-вызовов с веб-поиском по каждому фактору, дедупликацией и расчётом оценок в коде.}
+      \resumeItem{Запустил «Сигналы рынка», платный продукт с отчётами: фоновый воркер исследует конкурентов в вебе и по расписанию присылает еженедельные отчёты на почту и в Telegram.}
+      \resumeItem{Ускорил анализ идей в 2 раза за счёт параллельной работы агентов; добавил лимиты tool-вызовов, rollback, повтор зависших LLM-стримов на другом провайдере и трассировку для предсказуемых длинных запусков.}
+      \resumeItem{Построил биллинг на Т-Банке: списание кредитов за каждый вызов модели, подписки с автоплатежами, напоминания о продлении и промокоды.}
+      \resumeItem{Запустил вторую редакцию на pm13.kreos.ai для потока Product Lab из той же сборки, а также командные аккаунты со входом по QR для мероприятий.}
+      \resumeItem{Настроил деплой на self-hosted серверы через GitHub Actions, systemd и nginx с раздельной маршрутизацией трафика для зарубежных API и платёжного шлюза; продукт покрыт 280+ автотестами.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Лаборатория Касперского}{Дек. 2024 -- Июль 2025}
+    {Software Engineer}{Санкт-Петербург, Россия}
+    \resumeItemListStart
+      \resumeItem{Ускорил и облегчил инференс XLM-RoBERTa для распознавания именованных сущностей в production-нагрузках.}
+      \resumeItem{Дообучил mBART-large-50 для многоязычной суммаризации и собрал пайплайны синтетических обучающих данных.}
+      \resumeItem{Построил дедупликацию новостей на MinHash и locality-sensitive hashing, а также сбор и предобработку статей.}
+      \resumeItem{Сравнил модели суммаризации, NER и извлечения ключевых слов; реализовал поиск всплесков во временных рядах в реальном времени.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\resumeSection{Проекты}
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\textbf{RLVR-дообучение Qwen3 для MERA USE} $|$ \emph{Дипломный проект}}{Февр. 2026 -- Июнь 2026}
+    \resumeItemListStart
+      \resumeItem{Собрал среду Verifiers с парсингом разных типов ответов, детерминированными наградами и воспроизводимой оценкой.}
+      \resumeItem{Дообучил Qwen3-4B методом RLVR с LoRA на Prime Intellect, улучшив результат на отложенной выборке и разбираемость ответов.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Транслятор C в Python} $|$ \emph{Flex, Bison, C, Python}}{Нояб. 2024 -- Янв. 2025}
+    \resumeItemListStart
+      \resumeItem{Собрал на Flex/Bison транслятор практического подмножества C: объявления, присваивания, условия, циклы, массивы и основные операторы.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\resumeSection{Технические навыки}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Языки}{: Python, C++, C, Bash, SQL, JavaScript} \\
+    \textbf{GPU/ML}{: CUDA, CUTLASS, MLX, PyTorch, Transformers, RLVR, LoRA, распределённые операции, JAX} \\
+    \textbf{Инфраструктура}{: Linux, Git, Docker, Kubernetes, CMake, PostgreSQL, FastAPI, vLLM, llama.cpp}
+  }}
+\end{itemize}
+
+\end{document}
