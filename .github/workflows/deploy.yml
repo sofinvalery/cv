@@ -1,7 +1,7 @@
 name: Deploy CV
 
-# Publishes the committed PDFs and site/index.html to /srv/cv on tinyyy.
-# A second tailscaled on tinyyy (tailscaled-cv.service, node "valerysofin")
+# Publishes the committed PDFs and site/index.html to /srv/cv on tiny.
+# A second tailscaled on tiny (tailscaled-cv.service, node "valerysofin")
 # serves that directory through Funnel at https://valerysofin.taildde3a7.ts.net/.
 # Runs only on pushes to master: the runner is self-hosted and the repo is
 # public, so never add pull_request triggers here.
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   deploy:
-    runs-on: [self-hosted, tinyyy, cv]
+    runs-on: [self-hosted, tiny, cv]
     env:
       SITE_DIR: /srv/cv
       SITE_URL: https://valerysofin.taildde3a7.ts.net
